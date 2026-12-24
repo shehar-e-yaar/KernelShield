@@ -1,0 +1,12 @@
+{"alpha bytes during pause":0,"beta bytes during pause":16777480,"gamma bytes during pause":16777480,"pause ms":66,"resume ms":44}
+1 monitor=0 cpu=0.0 rss=0.0
+1 monitor=1 cpu=0.6665792535741872 rss=15.24609375
+2 monitor=1 cpu=0.6666224930382691 rss=15.35546875
+2 monitor=0 cpu=0.0 rss=0.0
+3 monitor=0 cpu=0.0 rss=0.0
+3 monitor=1 cpu=0.6665966136952352 rss=15.36328125
+4 monitor=1 cpu=0.8331474496669802 rss=15.10546875
+4 monitor=0 cpu=0.0 rss=0.0
+5 monitor=0 cpu=0.0 rss=0.0
+5 monitor=1 cpu=0.4999556083582523 rss=15.23828125
+{"alpha bytes during pause":0,"beta bytes during pause":16777480,"collectorCorePct":{"meanDelta":0.6665802836665848,"medianDelta":0.6665966136952352,"off":0.0,"on":0.6665802836665848,"sdDelta":0.11780110914203279},"collectorRSSMiB":{"meanDelta":15.26171875,"medianDelta":15.24609375,"off":0.0,"on":15.26171875,"sdDelta":0.10525151238521468},"gamma bytes during pause":16777480,"hostBusyPct":{"meanDelta":0.28655295887432236,"medianDelta":0.2776541193175783,"off":0.45326289879083587,"on":0.7398158576651582,"sdDelta":0.30182746383055553},"kernel":"6.6.87.2-microsoft-standard-WSL2","pairs":5,"pause ms":66,"resume ms":44,"timestamp":1797823439364,"workersCorePct":{"meanDelta":0.57811857629539,"medianDelta":0.6948699894890913,"off":3.023685097155501,"on":3.601803673450891,"sdDelta":0.3216399485720584},"workersMiB":{"meanDelta":-0.13789062499999716,"medianDelta":-0.2109375,"off":14.070182291666665,"on":13.932291666666668,"sdDelta":0.1826107465998729}}

@@ -1,0 +1,38 @@
+{
+  "FN": 1,
+  "FP": 0,
+  "TN": 2,
+  "TP": 2,
+  "backup (µs)": {
+    "mean": 6921.6,
+    "median": 6775.0,
+    "sample_sd": 698.7369318992664
+  },
+  "benign (µs)": {
+    "mean": 8021.2,
+    "median": 7749.0,
+    "sample_sd": 493.83772638388007
+  },
+  "canary (µs)": {
+    "mean": 7485.2,
+    "median": 7643.0,
+    "sample_sd": 474.69432269619574
+  },
+  "false positive rate": 0.0,
+  "kernel": "6.6.87.2-microsoft-standard-WSL2",
+  "mode": "REPLAY",
+  "precision": 1.0,
+  "recall": 0.6666666666666666,
+  "slow (µs)": {
+    "mean": 7312.8,
+    "median": 7563.0,
+    "sample_sd": 585.6088284853636
+  },
+  "suspicious (µs)": {
+    "mean": 7476.6,
+    "median": 7786.0,
+    "sample_sd": 797.1083991528379
+  },
+  "timestamp": 1797799956055,
+  "unique fixtures": 5
+}

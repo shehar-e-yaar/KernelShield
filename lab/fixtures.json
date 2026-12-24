@@ -1,0 +1,7 @@
+{
+ "benign":[[4,0,false],[7,1,false],[4,0,false],[8,1,false],[5,0,false]],
+ "backup":[[4,0,false],[5,0,false],[5,0,false],[180,0,false],[150,1,false]],
+ "suspicious":[[5,0,false],[4,0,false],[6,1,false],[96,18,true],[70,12,false]],
+ "canary":[[4,0,false],[6,0,false],[3,0,false],[4,9,true]],
+ "slow":[[3,0,false],[3,0,false],[3,0,false],[5,2,true]]
+}

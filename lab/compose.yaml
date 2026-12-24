@@ -1,0 +1,17 @@
+name: kernelshield
+x-worker: &worker
+  image: busybox:1.37.0
+  network_mode: none
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 64m
+  pids_limit: 16
+  tmpfs: ["/lab:size=16m"]
+  labels:
+    org.kernelshield.lab: disposable-v1
+  command: ["sh","-c","while true; do date > /lab/heartbeat; sleep 2; done"]
+services:
+  alpha: *worker
+  beta: *worker
+  gamma: *worker

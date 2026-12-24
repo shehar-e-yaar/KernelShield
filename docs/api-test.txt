@@ -1,0 +1,10 @@
+health passed
+overview passed
+containers passed
+processes passed
+kernel passed
+incidents passed
+snapshots passed
+benchmarks passed
+replay?scenario=suspicious passed
+Invalid scenarios, endpoints and host rejected

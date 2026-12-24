@@ -1,0 +1,1 @@
+{"BTF":true,"Docker socket":false,"LSM":"Unavailable","attach":"Unverified until collector heartbeat","backup":"Versioned copy","bpftool":false,"cgroup v2":true,"clang":true,"cmake":true,"filesystem at /":"ext4","fio":true,"free MiB":110132,"g++":true,"kernel":"6.6.87.2-microsoft-standard-WSL2","policy":"Observe only","sysbench":false}
