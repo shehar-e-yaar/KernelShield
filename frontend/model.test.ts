@@ -16,3 +16,14 @@ it('keeps one sample per window and separates replay',()=>{
  expect(append(h,{mode:'DEGRADED'})).toHaveLength(0)
  expect(append(h,{mode:'REPLAY',rows:[{...row,source:'fixture-a',second:1}]}).flat().map(x=>x.source)).toEqual(['fixture-a'])
 })
+
+import {gaugeReading} from './feed'
+it('uses the collector peak after refresh or a missed sample without masking higher live risk',()=>{
+ const row={source:'alpha',writes:10,mutations:0,score:0,baseline:10,canary:false,alert:false,ready:true}
+ const d={mode:'LIVE',demo:{available:true,state:'detected',cooldown:0,peak:{...row,score:70,alert:true}}}
+ expect(gaugeReading(d,[]).score).toBe(70)
+ expect(gaugeReading(d,[[row]]).label).toBe('Demo peak')
+ expect(gaugeReading(d,[[{...row,score:95,alert:true}]]).score).toBe(95)
+ expect(gaugeReading({...d,mode:'REPLAY',rows:[row]},[]).score).toBe(0)
+ expect(gaugeReading({...d,mode:'DEGRADED'},[]).score).toBeUndefined()
+})

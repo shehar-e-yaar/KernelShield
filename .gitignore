@@ -4,3 +4,6 @@ dist/
 *.db*
 runtime/
 *.log
+
+.ks-web-deps/
+.before-auto-pause/

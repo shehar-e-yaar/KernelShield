@@ -76,9 +76,13 @@ J ContainerTracker::inspect(std::string name){
        stat(("/sys/fs/cgroup"+line.substr(3)).c_str(),&st))throw std::runtime_error("Unknown cgroup");
     return {{"name",name},{"id",id},{"pid",pid},{"paused",s.at("Paused")},{"cg",st.st_ino},{"identity","Verified"}};
 }
-J ContainerTracker::change(std::string name,std::string action){
+J ContainerTracker::change(std::string name,std::string action,const J* expected){
     if(action!="pause"&&action!="resume")throw std::runtime_error("Invalid action");
-    auto a=inspect(name);auto start=steady_clock::now();
+    auto a=inspect(name);
+    if(expected && (a.at("id")!=expected->at("id") || a.at("pid")!=expected->at("pid") ||
+        a.at("cg")!=expected->at("cg") || a.at("paused")!=false))
+        throw std::runtime_error("Container changed before auto-pause");
+    auto start=steady_clock::now();
     request(a["id"].get<std::string>()+(action=="pause"?"/pause":"/unpause"),true);
     for(int i=0;i<10;i++){
         auto b=inspect(name);

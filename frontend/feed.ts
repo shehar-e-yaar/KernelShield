@@ -63,3 +63,15 @@ export function useFeed(scenario:string,page:number){
  return {data,history,stream}
 }
 
+
+// The collector retains the latest demo even when a browser misses the event.
+export function gaugeReading(data:Data,history:Row[][]){
+ const replay=data.mode==='REPLAY'
+ const recent=(replay?data.rows??[]:data.mode==='LIVE'?history.flat():[])
+   .filter(r=>r.ready && (replay || !r.demo))
+ const best=recent.reduce<Row|undefined>((a,r)=>!a||r.score>a.score?r:a,undefined)
+ const demo=data.mode==='LIVE'?data.demo?.peak:undefined
+ if(demo && (!best||demo.score>best.score||demo.score===best.score&&!best.alert))
+   return {score:demo.score,label:'Demo peak',danger:false}
+ return {score:best?.score,label:replay?'Replay peak':'Peak risk',danger:!replay&&!!best?.alert}
+}

@@ -8,14 +8,24 @@ try{
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  await page.goto(url)
+ await page.reload()
+ const gauge=page.locator('.metric.gauge b')
+ await gauge.waitFor()
+ console.log('After refresh',await gauge.textContent())
  const run=page.getByRole('button',{name:'Run live demo'})
  await run.click({timeout:18000})
  await page.getByText('Cancel',{exact:true}).click()
  const before=await read()
  assert.equal(before.mode,'LIVE')
  await run.click()
+  // Model a browser tab missing the brief write spike between two reads.
+ const resume=Date.now()+4100
+ await page.route('**/api/v1/overview',async route=>{
+   await new Promise(resolve=>setTimeout(resolve,Math.max(0,resume-Date.now())))
+   await route.continue().catch(()=>{})
+ })
  await page.getByRole('button',{name:'Start test'}).click()
- await page.waitForTimeout(6000)
+ await page.waitForTimeout(8000)
  const after=await read()
  console.log(after.demo)
  assert.equal(after.demo.state,'detected')
@@ -24,11 +34,15 @@ try{
  for(const c of after.containers){
    assert(!c.paused&&c.bytes>before.containers.find(a=>a.id===c.id).bytes)
  }
- await page.getByText(/Peak score 70/).waitFor()
- await page.screenshot({path:'../docs/live-demo.png',fullPage:true})
+ await page.locator('.demoMeta').filter({hasText:'Peak 70/100'}).waitFor({timeout:8000,state:'attached'})
+ console.log('Gauge',await gauge.textContent())
+ assert.equal(await gauge.textContent(),String(after.demo.peak.score))
+
  await page.setViewportSize({width:390,height:844})
  await page.reload()
- await page.getByText(/Peak score 70/).waitFor()
+ await page.locator('.demoMeta').filter({hasText:'Peak 70/100'}).waitFor({timeout:8000,state:'attached'})
+ console.log('Gauge',await gauge.textContent())
+ assert.equal(await gauge.textContent(),String(after.demo.peak.score))
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  assert.deepEqual(errors,[])
 }finally{await browser.close()}

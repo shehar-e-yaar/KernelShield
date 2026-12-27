@@ -8,6 +8,26 @@ KernelShield is a Linux lab prototype for observing file activity in real time, 
 
 ---
 
+## Ubuntu VMware exhibition setup
+
+For a fresh Git checkout, run these commands from the repository root inside an x86-64 Ubuntu VM with systemd, cgroup v2, Node.js 24 and npm. Use your normal Ubuntu account. Setup asks for sudo to install packages and stage the collector.
+
+```bash
+(cd frontend && npm ci && npm run build)
+bash scripts/vmware/setup.sh
+bash scripts/vmware/start.sh
+```
+
+Open http://127.0.0.1:8080 inside Ubuntu. On subsequent visits, run only the start command. If the web build fails with missing Trantor symbols, run `bash scripts/vmware/fix-kernelshield.sh` to build a compatible local library pair and start the lab.
+
+The VMware launcher enables automatic pausing for verified private lab containers. A live alert after warmup (default threshold 65) triggers a pause attempt. Check the container status for confirmation. Replay never pauses containers. Resume Alpha in a second terminal with the following command.
+
+```bash
+sudo env KS_PRIVATE_LAB=1 /root/ks-live/build/ks resume alpha --confirm-lab
+```
+
+Press Ctrl+C in the web terminal, then run `bash scripts/vmware/stop.sh` to remove the disposable workers and their temporary files. The separate WSL launcher keeps manual containment.
+
 ## Before You Start (What You Need)
 
 You need **one** of the following:

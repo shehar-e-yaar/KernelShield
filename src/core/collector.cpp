@@ -87,9 +87,23 @@ void collect(bool raw){
                 __u64 id=c["cg"];stats s{},old=prev[i];
                 if(bpf_map_lookup_elem(b.map,&id,&s))throw std::runtime_error("Stats unavailable");
                 c["attempts"]=s.attempts;c["completed"]=s.completed;c["bytes"]=s.bytes;c["sent"]=s.sent;c["lost"]=s.lost;
-                auto r=analyzers[i].sample((s.completed[1]-old.completed[1])/dt,
+                // Keep frozen windows out of the learned baseline.
+                auto frozen=analyzers[i];
+                auto r=(c.at("paused")==true ? frozen : analyzers[i]).sample((s.completed[1]-old.completed[1])/dt,
                    (s.completed[2]+s.completed[3]-old.completed[2]-old.completed[3])/dt,false,config["threshold"]);
                 r["source"]=c["name"];r["timestamp"]=nowMs();
+                if(shouldAutoPause(r,c,raw)){
+                    try{
+                        auto confirmed=ContainerTracker::change(c.at("name"),"pause",&c);
+                        c["paused"]=confirmed.at("paused");
+                        r["containment"]="paused";
+                        r["pause_ms"]=confirmed.at("elapsed_ms");
+                        std::cerr<<"Auto-paused "<<c.at("name")<<" at "<<r.at("score")<<std::endl;
+                    }catch(const std::exception& ex){
+                        r["containment"]="unconfirmed";
+                        std::cerr<<"Auto-pause unconfirmed for "<<c.at("name")<<": "<<ex.what()<<std::endl;
+                    }
+                }
                 if(c["name"]=="alpha")demoState=demo.sample(r,c);
                 rows.push_back(r);
                 if(r["alert"]==true){alerts.push_back(r);if(alerts.size()>32)alerts.erase(0);}
